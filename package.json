@@ -1,0 +1,54 @@
+{
+  "name": "code-ai-toolkit",
+  "displayName": "AI Code Toolkit",
+  "description": "AI-powered code analysis and documentation",
+  "version": "1.0.0",
+  "publisher": "darshanayare",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "code-ai-toolkit.run",
+        "title": "AI Code Toolkit: Run Analysis"
+      },
+      {
+        "command": "code-ai-toolkit.setApiKey",
+        "title": "AI Code Toolkit: Set API Key"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "AI Code Toolkit",
+      "properties": {
+        "aiCodeToolkit.geminiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Your Google Gemini API Key (Get it from https://aistudio.google.com/app/apikey)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "^18.0.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0"
+  }
+}
